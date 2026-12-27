@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ParkPrep — K. Park MBBS Exam Book</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    :root {
+      --bg-desk: #eae6dc;
+      --bg-paper: #fdfcf9;
+      --bg-subtle: #f4f1ea;
+      --text-ink: #1e242b;
+      --text-muted: #646c75;
+      --border-hair: #ddd7cb;
+      --accent: #0f766e;
+      --tip-bg: #faf6e8;
+      --tip-border: #d9b95b;
+    }
+    html.dark {
+      --bg-desk: #0d1115;
+      --bg-paper: #161b22;
+      --bg-subtle: #1e252e;
+      --text-ink: #e6edf3;
+      --text-muted: #8b949e;
+      --border-hair: #2a333d;
+      --accent: #2dd4bf;
+      --tip-bg: rgba(217, 185, 91, 0.08);
+      --tip-border: rgba(217, 185, 91, 0.4);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      max-width: 100vw;
+      background-color: var(--bg-desk);
+      color: var(--text-ink);
+      font-family: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+      overflow: hidden;
+      overflow-x: hidden;
+    }
+    .serif { font-family: Georgia, "Times New Roman", serif; }
+    .paper {
+      background-color: var(--bg-paper);
+      border: 1px solid var(--border-hair);
+      box-shadow: 0 8px 28px -18px rgba(15, 23, 42, 0.14);
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 0.65rem 0;
+    }
+    .table-wrap table { margin: 0 !important; }
+    .subtle {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-hair);
+    }
+    .book-scroll::-webkit-scrollbar { width: 5px; }
+    .book-scroll::-webkit-scrollbar-thumb { background: rgba(100,116,139,0.28); border-radius: 99px; }
+
+    .answer-body h4 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 1rem 0 0.35rem 0;
+    }
+    .answer-body h4:first-child { margin-top: 0; }
+    .answer-body p {
+      margin: 0 0 0.65rem 0;
+      line-height: 1.7;
+      font-size: 0.95rem;
+    }
+    .answer-body ul, .answer-body ol {
+      margin: 0.2rem 0 0.7rem 1.25rem;
+      padding: 0;
+      line-height: 1.65;
+      font-size: 0.94rem;
+    }
+    .answer-body ul { list-style: disc; }
+    .answer-body ol { list-style: decimal; }
+    .answer-body li { margin-bottom: 0.25rem; }
+    .answer-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.65rem 0;
+      font-size: 0.86rem;
+    }
+    .answer-body th, .answer-body td {
+      border: 1px solid var(--border-hair);
+      padding: 0.45rem 0.6rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    .answer-body th {
+      background-color: var(--bg-subtle);
+      font-weight: 700;
+    }
+    .kpark-diagram {
+      margin: 0.9rem 0;
+      padding: 0.85rem;
+      border: 1px solid var(--border-hair);
+      border-radius: 0.65rem;
+      background-color: var(--bg-subtle);
+      text-align: center;
+      overflow-x: auto;
+    }
+    .kpark-diagram svg {
+      width: 100%;
+      max-width: 560px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .kpark-diagram figcaption {
+      margin-top: 0.45rem;
+      font-size: 0.76rem;
+      font-style: italic;
+      color: var(--text-muted);
+    }
+    .exam-tip {
+      background-color: var(--tip-bg);
+      border-left: 3px solid var(--tip-border);
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+    .page-fade {
+      animation: pageTurn 0.18s ease-out;
+    }
+    @keyframes pageTurn {
+      from { opacity: 0.35; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media print {
+      html, body { height: auto !important; overflow: visible !important; background: #fff !important; }
+      .no-print { display: none !important; }
+      .paper { box-shadow: none !important; border: none !important; }
+      .book-scroll { overflow: visible !important; max-height: none !important; }
+    }
+  </style>
+</head>
+<body class="h-screen flex flex-col">
+
+  <!-- Minimal Top Chrome -->
+  <header class="no-print h-12 px-3 sm:px-6 flex items-center justify-between gap-2 shrink-0">
+    <div class="flex items-center gap-2 min-w-0">
+      <button id="tocBtn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg subtle text-xs font-medium hover:opacity-80 transition-opacity shrink-0">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="14" y2="18"/></svg>
+        <span class="hidden sm:inline">Contents</span>
+      </button>
+      <div class="text-xs sm:text-sm font-semibold serif truncate" style="color: var(--text-muted)">
+        ParkPrep <span class="hidden sm:inline">&middot; 1st Year MBBS (K. Park)</span>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-1.5 shrink-0">
+      <div class="relative hidden md:block">
+        <input id="searchInput" type="text" placeholder="Search..." class="w-40 focus:w-56 transition-all pl-3 pr-2.5 py-1 rounded-lg subtle text-xs focus:outline-none" />
+      </div>
+      <button id="quizToggleBtn" type="button" class="px-2.5 py-1.5 rounded-lg subtle text-xs font-medium hover:opacity-80 transition-opacity">
+        Hide Answer
+      </button>
+      <button id="addBtn" type="button" class="px-2.5 py-1.5 rounded-lg subtle text-xs font-medium hover:opacity-80 transition-opacity">
+        + New
+      </button>
+      <button id="printBtn" type="button" title="Print current page" class="hidden sm:inline-flex p-1.5 rounded-lg subtle hover:opacity-80">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      </button>
+      <button id="themeBtn" type="button" title="Dark mode" class="p-1.5 rounded-lg subtle hover:opacity-80">
+        <svg id="moonIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg id="sunIcon" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Open Book Viewport Container (Horizontal-fit, zero side shift) -->
+  <main class="flex-1 min-h-0 w-full px-2 sm:px-5 pb-2.5 flex items-center justify-center overflow-hidden">
+    <div id="bookFrame" class="paper rounded-xl w-full max-w-6xl h-full flex flex-col overflow-hidden min-w-0">
+
+      <!-- Running Header Inside Book -->
+      <div class="px-4 sm:px-8 py-2.5 border-b flex items-center justify-between gap-2 shrink-0 min-w-0" style="border-color: var(--border-hair)">
+        <div class="flex items-center gap-2 min-w-0 text-[11px] uppercase tracking-widest font-medium" style="color: var(--text-muted)">
+          <span id="runningChapter" class="truncate">Chapter 1</span>
+          <span class="hidden sm:inline">&middot;</span>
+          <span id="runningMeta" class="hidden sm:inline shrink-0">LAQ &bull; 10 Marks</span>
+        </div>
+        <div class="no-print flex items-center gap-2 shrink-0">
+          <label class="inline-flex items-center gap-1.5 text-xs cursor-pointer select-none" style="color: var(--text-muted)">
+            <input id="revisedCheck" type="checkbox" class="w-3.5 h-3.5 accent-teal-700" />
+            <span>Revised</span>
+          </label>
+          <button id="editBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold border transition-opacity hover:opacity-80" style="border-color: var(--accent); color: var(--accent)">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            Edit
+          </button>
+        </div>
+      </div>
+
+      <!-- Unified Scrollable Book Page (Question + Answer move together) -->
+      <div id="bookSpread" class="flex-1 min-h-0 w-full overflow-y-auto overflow-x-hidden book-scroll px-5 sm:px-10 md:px-12 py-6 sm:py-8">
+        <div class="w-full max-w-4xl mx-auto min-w-0">
+          <!-- Question Header (scrolls naturally with the answer) -->
+          <section class="pb-5 mb-6 border-b min-w-0" style="border-color: var(--border-hair)">
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+              <span id="pagePriority" class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded" style="color: var(--accent); background: var(--bg-subtle); border: 1px solid var(--border-hair)">Must Know</span>
+              <span id="pageFormat" class="text-[11px]" style="color: var(--text-muted)">LAQ</span>
+              <span class="text-[11px] opacity-40">&middot;</span>
+              <span id="pageRef" class="text-xs italic" style="color: var(--text-muted)"></span>
+            </div>
+            <h1 id="pageQuestion" class="serif text-xl sm:text-2xl md:text-[1.65rem] font-bold leading-snug tracking-tight break-words"></h1>
+          </section>
+
+          <!-- Answer Body -->
+          <section class="min-w-0">
+            <div id="revealWrap" class="hidden flex flex-col items-center justify-center text-center gap-3 py-12">
+              <p class="text-sm" style="color: var(--text-muted)">Answer hidden for self-testing.</p>
+              <button id="revealBtn" type="button" class="px-4 py-2 rounded-lg text-xs font-semibold text-white" style="background: #0f766e">Show Answer</button>
+            </div>
+            <div id="answerWrap" class="answer-body min-w-0 break-words"></div>
+            <div id="tipWrap" class="exam-tip rounded-lg p-3 mt-6 hidden">
+              <strong>Exam tip:</strong> <span id="tipText"></span>
+            </div>
+          </section>
+
+          <div class="mt-8 pt-4 border-t flex items-center justify-between text-[11px]" style="border-color: var(--border-hair); color: var(--text-muted)">
+            <span id="progressSummary">0 / 22 revised</span>
+            <span class="hidden sm:inline">Use &larr; / &rarr; keys to turn pages</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="hidden flex-1 flex flex-col items-center justify-center text-center p-8 gap-3">
+        <p class="serif text-lg font-bold">No pages match your filter.</p>
+        <button id="clearFiltersBtn" type="button" class="px-4 py-2 rounded-lg subtle text-xs font-semibold">Show All Pages</button>
+      </div>
+
+      <!-- Book Footer / Page Turner -->
+      <footer class="no-print h-12 px-4 sm:px-8 border-t flex items-center justify-between shrink-0" style="border-color: var(--border-hair)">
+        <button id="prevBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg subtle text-xs font-medium disabled:opacity-35 disabled:cursor-not-allowed hover:opacity-80 transition-opacity">
+          &larr; Prev
+        </button>
+        <div class="text-xs font-medium serif" style="color: var(--text-muted)">
+          Page <span id="pageNum">1</span> of <span id="pageTotal">22</span>
+        </div>
+        <button id="nextBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg subtle text-xs font-medium disabled:opacity-35 disabled:cursor-not-allowed hover:opacity-80 transition-opacity">
+          Next &rarr;
+        </button>
+      </footer>
+    </div>
+  </main>
+
+  <!-- Minimal Slide-Over Table of Contents Drawer -->
+  <div id="tocBackdrop" class="no-print fixed inset-0 bg-black/35 z-40 hidden"></div>
+  <aside id="tocDrawer" class="no-print fixed top-0 left-0 h-screen w-80 max-w-[88vw] paper z-50 -translate-x-full transition-transform duration-200 flex flex-col">
+    <div class="px-5 py-4 border-b flex items-center justify-between" style="border-color: var(--border-hair)">
+      <div>
+        <div class="serif font-bold text-base">Table of Contents</div>
+        <div id="tocProgress" class="text-[11px]" style="color: var(--text-muted)">0 / 22 revised</div>
+      </div>
+      <button id="closeTocBtn" type="button" class="w-8 h-8 rounded-lg subtle text-lg leading-none">&times;</button>
+    </div>
+
+    <div class="p-3 border-b space-y-2" style="border-color: var(--border-hair)">
+      <input id="tocSearch" type="text" placeholder="Search questions or keywords..." class="w-full px-3 py-1.5 rounded-lg subtle text-xs focus:outline-none" />
+      <div class="flex gap-1.5">
+        <select id="priorityFilter" class="flex-1 px-2 py-1 rounded-lg subtle text-xs focus:outline-none">
+          <option value="ALL">All Priorities</option>
+          <option value="Must Know">Must Know</option>
+          <option value="High Yield">High Yield</option>
+          <option value="Short Note">Short Note</option>
+        </select>
+        <select id="formatFilter" class="flex-1 px-2 py-1 rounded-lg subtle text-xs focus:outline-none">
+          <option value="ALL">All Formats</option>
+          <option value="LAQ">LAQ</option>
+          <option value="SAQ">SAQ</option>
+          <option value="Viva">Viva</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="tocList" class="flex-1 overflow-y-auto book-scroll p-3 space-y-3"></div>
+
+    <div class="p-3 border-t flex items-center justify-between gap-2" style="border-color: var(--border-hair)">
+      <button id="resetBtn" type="button" class="text-xs hover:underline" style="color: var(--text-muted)">Reset Default Book</button>
+      <span class="text-[11px]" style="color: var(--text-muted)">K. Park Ref</span>
+    </div>
+  </aside>
+
+  <!-- Editor Modal -->
+  <div id="editorModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+    <div class="paper rounded-xl w-full max-w-2xl max-h-[92vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-3.5 border-b flex items-center justify-between" style="border-color: var(--border-hair)">
+        <h2 id="editorTitle" class="serif font-bold text-base">Edit Page</h2>
+        <button id="closeEditorBtn" type="button" class="w-8 h-8 rounded-lg subtle text-lg leading-none">&times;</button>
+      </div>
+      <form id="editorForm" class="p-5 overflow-y-auto book-scroll space-y-3.5 flex-1">
+        <input id="editId" type="hidden" />
+        <div>
+          <label class="block text-[11px] font-semibold uppercase tracking-wider mb-1" style="color: var(--text-muted)">Question</label>
+          <input id="editQuestion" type="text" required class="w-full px-3 py-2 rounded-lg subtle text-sm focus:outline-none" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-semibold uppercase tracking-wider mb-1" style="color: var(--text-muted)">Chapter</label>
+            <select id="editChapter" class="w-full px-2.5 py-2 rounded-lg subtle text-xs focus:outline-none"></select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold uppercase tracking-wider mb-1" style="color: var(--text-muted)">Format</label>
+            <select id="editFormat" class="w-full px-2.5 py-2 rounded-lg subtle text-xs focus:outline-none">
+              <option value="LAQ">LAQ</option>
+              <option value="SAQ">SAQ</option>
+              <option value="Viva">Viva</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold uppercase tracking-wider mb-1" style="color: var(--text-muted)">Priority</label>
+            <select id="editPriority" class="w-full px-2.5 py-2 rounded-lg subtle text-xs focus:outline-none">
+              <option value="Must Know">Must Know</option>
+              <option value="High Yield">High Yield</option>
+              <option value="Short Note">Short Note</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-semibold uppercase tracking-wider mb-1" style="color: var(--text-muted)">K. Park Reference</label>
+            <input id="editRef" type="text" class="w-full px-3 py-2 rounded-lg subtle text-xs focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold uppercase tracking-wider mb-1" style="color: var(--text-muted)">Marks</label>
+            <input id="editMarks" type="text" class="w-full px-3 py-2 rounded-lg subtle text-xs focus:outline-none" />
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="text-[11px] font-semibold uppercase tracking-wider" style="color: var(--text-muted)">Answer (HTML / text)</label>
+            <div class="flex gap-1 text-[11px]">
+              <button type="button" data-insert="<h4>Subheading</h4>\n" class="px-2 py-0.5 rounded subtle">+ Heading</button>
+              <button type="button" data-insert="<ul>\n  <li>Point 1</li>\n  <li>Point 2</li>\n</ul>\n" class="px-2 py-0.5 rounded subtle">+ List</button>
+            </div>
+          </div>
+          <textarea id="editAnswer" rows="9" required class="w-full px-3 py-2 rounded-lg subtle text-xs font-mono leading-relaxed focus:outline-none"></textarea>
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold uppercase tracking-wider mb-1" style="color: var(--text-muted)">Exam Writing Tip</label>
+          <input id="editTip" type="text" class="w-full px-3 py-2 rounded-lg subtle text-xs focus:outline-none" />
+        </div>
+        <div class="pt-3 border-t flex items-center justify-between gap-2" style="border-color: var(--border-hair)">
+          <button id="deleteBtn" type="button" class="text-xs font-semibold text-rose-600 hover:underline hidden">Delete Page</button>
+          <div class="flex gap-2 ml-auto">
+            <button id="cancelEditorBtn" type="button" class="px-3.5 py-1.5 rounded-lg subtle text-xs font-medium">Cancel</button>
+            <button type="submit" class="px-4 py-1.5 rounded-lg text-xs font-semibold text-white" style="background: #0f766e">Save</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirm Modal -->
+  <div id="confirmModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+    <div class="paper rounded-xl w-full max-w-sm p-5 space-y-3">
+      <h3 id="confirmTitle" class="serif font-bold text-base">Confirm</h3>
+      <p id="confirmMsg" class="text-xs leading-relaxed" style="color: var(--text-muted)"></p>
+      <div class="flex justify-end gap-2 pt-1">
+        <button id="confirmCancel" type="button" class="px-3 py-1.5 rounded-lg subtle text-xs font-medium">Cancel</button>
+        <button id="confirmOk" type="button" class="px-3 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-semibold">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="no-print fixed bottom-16 left-1/2 -translate-x-1/2 px-3.5 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-medium shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const CHAPTERS = [
+        { id: "ch1", title: "1. Concept of Health & Disease" },
+        { id: "ch2", title: "2. Principles of Epidemiology" },
+        { id: "ch3", title: "3. Screening for Disease" },
+        { id: "ch4", title: "4. Nutrition & Health" },
+        { id: "ch5", title: "5. Environment & Health" },
+        { id: "ch6", title: "6. Medicine & Social Sciences" }
+      ];
+
+      const DEFAULT_QUESTIONS = [
+        {
+          id: "q1", chapter: "ch1", format: "LAQ", marks: "10 Marks", priority: "Must Know",
+          ref: "K. Park — Concept of Health & Disease",
+          question: "Define Health as per WHO. Enumerate and briefly explain the various dimensions and determinants of health.",
+          answer: `<h4>1. WHO Definition of Health (1948)</h4>
+<p>"Health is a state of complete physical, mental and social well-being and not merely the absence of disease or infirmity." Operational concept adds the ability to lead a <strong>socially and economically productive life</strong>.</p>
+<h4>2. Dimensions of Health</h4>
+<ul>
+  <li><strong>Physical:</strong> Optimal functioning of organs and cells (clinical, biochemical, anthropometric signs).</li>
+  <li><strong>Mental:</strong> Balance between the individual and the surrounding world; freedom from internal conflict and good emotional control.</li>
+  <li><strong>Social:</strong> Quantity and quality of interpersonal ties and community involvement.</li>
+  <li><strong>Spiritual:</strong> Integrity, ethics, purpose in life, and commitment to higher principles.</li>
+  <li><strong>Emotional, Vocational &amp; Others:</strong> Affective balance, meaningful work, and cultural harmony.</li>
+</ul>
+<h4>3. Determinants of Health</h4>
+<ul>
+  <li><strong>Biological:</strong> Genetic constitution inherited at conception.</li>
+  <li><strong>Behavioural &amp; socio-cultural:</strong> Diet, exercise, tobacco, alcohol, sleep, hygiene.</li>
+  <li><strong>Environment:</strong> Internal and external (physical, biological, psychosocial).</li>
+  <li><strong>Socio-economic:</strong> Income, education (especially female literacy), occupation, political system.</li>
+  <li><strong>Health services:</strong> Availability, accessibility, equity, and quality of care.</li>
+  <li><strong>Ageing &amp; Gender:</strong> Demographic structure and gender equity.</li>
+</ul>
+<figure class="kpark-diagram">
+  <svg viewBox="0 0 460 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dimensions of Health Diagram">
+    <circle cx="230" cy="110" r="40" fill="#0f766e" fill-opacity="0.14" stroke="#0f766e" stroke-width="2"/>
+    <text x="230" y="106" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">WHO</text>
+    <text x="230" y="121" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">HEALTH</text>
+    <g stroke="#0f766e" stroke-width="1.2" stroke-opacity="0.45">
+      <line x1="230" y1="70" x2="230" y2="42"/>
+      <line x1="265" y1="90" x2="318" y2="62"/>
+      <line x1="265" y1="130" x2="318" y2="158"/>
+      <line x1="230" y1="150" x2="230" y2="178"/>
+      <line x1="195" y1="130" x2="142" y2="158"/>
+      <line x1="195" y1="90" x2="142" y2="62"/>
+    </g>
+    <g font-size="10.5" font-weight="600" text-anchor="middle">
+      <rect x="180" y="12" width="100" height="28" rx="14" fill="var(--bg-paper)" stroke="#0f766e" stroke-width="1.3"/>
+      <text x="230" y="30" fill="currentColor">Physical</text>
+      <rect x="318" y="46" width="104" height="28" rx="14" fill="var(--bg-paper)" stroke="#0f766e" stroke-width="1.3"/>
+      <text x="370" y="64" fill="currentColor">Mental</text>
+      <rect x="318" y="146" width="104" height="28" rx="14" fill="var(--bg-paper)" stroke="#0f766e" stroke-width="1.3"/>
+      <text x="370" y="164" fill="currentColor">Social</text>
+      <rect x="180" y="180" width="100" height="28" rx="14" fill="var(--bg-paper)" stroke="#0f766e" stroke-width="1.3"/>
+      <text x="230" y="198" fill="currentColor">Spiritual</text>
+      <rect x="38" y="146" width="104" height="28" rx="14" fill="var(--bg-paper)" stroke="#0f766e" stroke-width="1.3"/>
+      <text x="90" y="164" fill="currentColor">Emotional</text>
+      <rect x="38" y="46" width="104" height="28" rx="14" fill="var(--bg-paper)" stroke="#0f766e" stroke-width="1.3"/>
+      <text x="90" y="64" fill="currentColor">Vocational</text>
+    </g>
+  </svg>
+  <figcaption>Fig 1. Core Dimensions of Health (adapted from K. Park)</figcaption>
+</figure>`,
+          tip: "Draw the circular 'Dimensions of Health' flower diagram and highlight the 6 major determinants in bullet boxes."
+        },
+        {
+          id: "q2", chapter: "ch1", format: "SAQ", marks: "5 Marks", priority: "Must Know",
+          ref: "K. Park — Indicators of Health",
+          question: "Compare PQLI (Physical Quality of Life Index) and HDI (Human Development Index). Write a short note on DALY.",
+          answer: `<h4>Comparison: PQLI vs HDI</h4>
+<table>
+  <tr><th>Feature</th><th>PQLI</th><th>HDI</th></tr>
+  <tr><td><strong>Components</strong></td><td>IMR, Life Expectancy at age 1, Literacy</td><td>Life Expectancy at birth, Education, GNI per capita</td></tr>
+  <tr><td><strong>Scale</strong></td><td>0 to 100</td><td>0 to 1</td></tr>
+  <tr><td><strong>Income included?</strong></td><td>No</td><td>Yes</td></tr>
+  <tr><td><strong>Developed by</strong></td><td>Morris D. Morris</td><td>UNDP (Mahbub ul Haq &amp; Amartya Sen)</td></tr>
+</table>
+<h4>DALY (Disability-Adjusted Life Year)</h4>
+<ul>
+  <li>Measures total disease burden: healthy years lost due to premature death and disability.</li>
+  <li><strong>Formula:</strong> <code>DALY = YLL + YLD</code> (Years of Life Lost + Years Lived with Disability).</li>
+  <li>1 DALY = 1 lost year of healthy life.</li>
+  <li>Used to compare disease burden across populations and guide health policy.</li>
+</ul>`,
+          tip: "State clearly that PQLI excludes income while HDI includes it, and highlight DALY = YLL + YLD."
+        },
+        {
+          id: "q3", chapter: "ch1", format: "LAQ", marks: "10 Marks", priority: "Must Know",
+          ref: "K. Park — Natural History & Prevention",
+          question: "Describe the Natural History of Disease and explain the Levels of Prevention with modes of intervention and examples.",
+          answer: `<h4>1. Natural History of Disease</h4>
+<ul>
+  <li><strong>Pre-pathogenesis phase:</strong> Interaction among <em>Agent, Host, and Environment</em> before disease onset.</li>
+  <li><strong>Pathogenesis phase:</strong> Entry of agent &rarr; multiplication &rarr; tissue change &rarr; clinical horizon &rarr; signs/symptoms &rarr; recovery, chronicity, disability, or death.</li>
+</ul>
+<h4>2. Levels of Prevention</h4>
+<table>
+  <tr><th>Level</th><th>Phase</th><th>Mode of Intervention</th><th>Examples</th></tr>
+  <tr><td><strong>Primordial</strong></td><td>Before risk factors emerge</td><td>Individual &amp; mass education</td><td>Preventing smoking/obesity in school children</td></tr>
+  <tr><td><strong>Primary</strong></td><td>Pre-pathogenesis</td><td>Health promotion &amp; Specific protection</td><td>Sanitation; Vaccines, seat belts, IFA tablets</td></tr>
+  <tr><td><strong>Secondary</strong></td><td>Early pathogenesis</td><td>Early diagnosis &amp; Prompt treatment</td><td>Pap smear, BP screening, TB ATT, ORS</td></tr>
+  <tr><td><strong>Tertiary</strong></td><td>Late pathogenesis</td><td>Disability limitation &amp; Rehabilitation</td><td>Physiotherapy, prosthetics, vocational training</td></tr>
+</table>
+<figure class="kpark-diagram">
+  <svg viewBox="0 0 560 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Natural History of Disease and Levels of Prevention">
+    <!-- Phase Headers -->
+    <rect x="16" y="12" width="190" height="28" rx="6" fill="#0f766e" fill-opacity="0.14" stroke="#0f766e" stroke-width="1.2"/>
+    <text x="111" y="30" text-anchor="middle" font-size="10.5" font-weight="700" fill="currentColor">Pre-pathogenesis Phase</text>
+    <rect x="218" y="12" width="326" height="28" rx="6" fill="#d97706" fill-opacity="0.14" stroke="#d97706" stroke-width="1.2"/>
+    <text x="381" y="30" text-anchor="middle" font-size="10.5" font-weight="700" fill="currentColor">Pathogenesis Phase</text>
+    <!-- Flow boxes -->
+    <g font-size="9.5" text-anchor="middle">
+      <rect x="24" y="58" width="174" height="44" rx="6" fill="var(--bg-paper)" stroke="var(--border-hair)" stroke-width="1.2"/>
+      <text x="111" y="77" font-weight="600" fill="currentColor">Agent &harr; Host &harr; Environment</text>
+      <text x="111" y="92" font-size="8.5" fill="var(--text-muted)">(Before onset in man)</text>
+
+      <rect x="224" y="58" width="96" height="44" rx="6" fill="var(--bg-paper)" stroke="var(--border-hair)" stroke-width="1.2"/>
+      <text x="272" y="77" font-weight="600" fill="currentColor">Early Subclinical</text>
+      <text x="272" y="92" font-size="8.5" fill="var(--text-muted)">Tissue changes</text>
+
+      <line x1="328" y1="48" x2="328" y2="112" stroke="#e11d48" stroke-width="1.6" stroke-dasharray="4 3"/>
+      <text x="328" y="124" font-size="8" font-weight="700" fill="#e11d48">Clinical Horizon</text>
+
+      <rect x="336" y="58" width="96" height="44" rx="6" fill="var(--bg-paper)" stroke="var(--border-hair)" stroke-width="1.2"/>
+      <text x="384" y="77" font-weight="600" fill="currentColor">Clinical Disease</text>
+      <text x="384" y="92" font-size="8.5" fill="var(--text-muted)">Signs &amp; symptoms</text>
+
+      <rect x="444" y="58" width="94" height="44" rx="6" fill="var(--bg-paper)" stroke="var(--border-hair)" stroke-width="1.2"/>
+      <text x="491" y="77" font-weight="600" fill="currentColor">Outcome</text>
+      <text x="491" y="92" font-size="8.2" fill="var(--text-muted)">Cure/Defect/Death</text>
+    </g>
+    <!-- Prevention Bars -->
+    <g font-size="9.5" font-weight="700" text-anchor="middle" fill="#fff">
+      <rect x="16" y="142" width="110" height="26" rx="5" fill="#6366f1"/>
+      <text x="71" y="159">Primordial</text>
+      <rect x="132" y="142" width="114" height="26" rx="5" fill="#0f766e"/>
+      <text x="189" y="159">Primary</text>
+      <rect x="252" y="142" width="144" height="26" rx="5" fill="#d97706"/>
+      <text x="324" y="159">Secondary</text>
+      <rect x="402" y="142" width="142" height="26" rx="5" fill="#be123c"/>
+      <text x="473" y="159">Tertiary</text>
+    </g>
+    <g font-size="8" text-anchor="middle" fill="var(--text-muted)">
+      <text x="71" y="182">Prevent risk factors</text>
+      <text x="189" y="182">Health promo &amp; Vaccine</text>
+      <text x="324" y="182">Early dx &amp; Prompt Rx</text>
+      <text x="473" y="182">Limit disability &amp; Rehab</text>
+    </g>
+  </svg>
+  <figcaption>Fig 2. Natural History of Disease &amp; Levels of Prevention (K. Park framework)</figcaption>
+</figure>`,
+          tip: "Sketch the horizontal K. Park diagram showing the 'Clinical Horizon' with all 4 levels aligned underneath."
+        },
+        {
+          id: "q4", chapter: "ch1", format: "SAQ", marks: "5 Marks", priority: "High Yield",
+          ref: "K. Park — Iceberg of Disease",
+          question: "Explain the Iceberg Phenomenon of Disease with examples and its public health significance.",
+          answer: `<h4>1. Concept</h4>
+<ul>
+  <li><strong>Floating tip:</strong> Visible clinical cases seen by physicians/hospitals.</li>
+  <li><strong>Submerged portion:</strong> Hidden mass of subclinical, latent, asymptomatic, undiagnosed, and carrier cases.</li>
+  <li><strong>Waterline:</strong> Separates apparent from inapparent disease.</li>
+</ul>
+<h4>2. Examples</h4>
+<ul>
+  <li><strong>Classic examples:</strong> Hypertension, Diabetes mellitus, Anaemia, Malnutrition, Polio, HIV, Mental illness.</li>
+  <li><strong>Exceptions (minimal submerged part):</strong> Rabies, Tetanus, Measles, Rubella.</li>
+</ul>
+<h4>3. Public Health Significance</h4>
+<ul>
+  <li>Hospital statistics underestimate true community disease burden.</li>
+  <li>Justifies active community screening programmes.</li>
+  <li>Undiagnosed cases and carriers act as silent reservoirs of infection.</li>
+</ul>
+<figure class="kpark-diagram">
+  <svg viewBox="0 0 460 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Iceberg Phenomenon of Disease">
+    <!-- Sky/Water tint -->
+    <rect x="20" y="92" width="420" height="106" rx="6" fill="#0284c7" fill-opacity="0.1"/>
+    <!-- Iceberg polygon -->
+    <polygon points="230,20 185,92 275,92" fill="#38bdf8" fill-opacity="0.45" stroke="#0f766e" stroke-width="1.6"/>
+    <polygon points="185,92 95,182 365,182 275,92" fill="#0284c7" fill-opacity="0.32" stroke="#0284c7" stroke-width="1.6"/>
+    <!-- Waterline -->
+    <line x1="20" y1="92" x2="440" y2="92" stroke="#0284c7" stroke-width="2" stroke-dasharray="6 4"/>
+    <!-- Labels -->
+    <text x="230" y="72" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor">Tip</text>
+    <text x="360" y="64" text-anchor="middle" font-size="10" font-weight="600" fill="currentColor">Clinical Cases</text>
+    <text x="360" y="78" text-anchor="middle" font-size="8.5" fill="var(--text-muted)">(Seen by doctor)</text>
+    <text x="80" y="85" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0284c7">Waterline</text>
+    <text x="230" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">Submerged Portion</text>
+    <text x="230" y="148" text-anchor="middle" font-size="9" fill="currentColor">Subclinical &bull; Latent &bull; Undiagnosed &bull; Carriers</text>
+    <text x="230" y="164" text-anchor="middle" font-size="8.5" fill="var(--text-muted)">(e.g., HTN, DM, Polio, Anaemia)</text>
+  </svg>
+  <figcaption>Fig 3. The Iceberg Phenomenon of Disease (K. Park)</figcaption>
+</figure>`,
+          tip: "Draw a quick iceberg triangle with a dashed waterline and give 2 classic examples plus 2 exceptions."
+        },
+        {
+          id: "q5", chapter: "ch1", format: "LAQ", marks: "10 Marks", priority: "Must Know",
+          ref: "K. Park — Primary Health Care",
+          question: "Define Primary Health Care (Alma-Ata Declaration). Enumerate its 8 essential elements and 4 core principles.",
+          answer: `<h4>1. Definition (Alma-Ata, 1978)</h4>
+<p>"Essential health care based on practical, scientifically sound and socially acceptable methods and technology made universally accessible to individuals and families in the community through their full participation and at a cost that the community and country can afford."</p>
+<h4>2. Eight Essential Elements (ELEMENTS)</h4>
+<ol>
+  <li><strong>E</strong>ducation concerning prevailing health problems.</li>
+  <li><strong>L</strong>ocally endemic disease prevention and control.</li>
+  <li><strong>E</strong>xpanded programme of immunization.</li>
+  <li><strong>M</strong>aternal and child health care including family planning.</li>
+  <li><strong>E</strong>ssential drugs provision.</li>
+  <li><strong>N</strong>utrition promotion.</li>
+  <li><strong>T</strong>reatment of common diseases and injuries.</li>
+  <li><strong>S</strong>afe water supply and basic sanitation.</li>
+</ol>
+<h4>3. Four Principles</h4>
+<ul>
+  <li><strong>Equitable distribution</strong></li>
+  <li><strong>Community participation</strong> (e.g., ASHA, Anganwadi)</li>
+  <li><strong>Intersectoral coordination</strong></li>
+  <li><strong>Appropriate technology</strong> (e.g., ORS)</li>
+</ul>`,
+          tip: "Use the ELEMENTS mnemonic so you list all 8 elements cleanly without skipping one."
+        },
+        {
+          id: "q6", chapter: "ch2", format: "SAQ", marks: "5 Marks", priority: "Must Know",
+          ref: "K. Park — Principles of Epidemiology",
+          question: "Define Epidemiology (John M. Last). List the core aims and uses of epidemiology.",
+          answer: `<h4>1. Definition (John M. Last, 1988)</h4>
+<p>"The study of the <strong>distribution</strong> and <strong>determinants</strong> of health-related states or events in specified populations, and the <strong>application</strong> of this study to the control of health problems."</p>
+<h4>2. Aims (IEA)</h4>
+<ol>
+  <li>Describe distribution and magnitude of health/disease problems.</li>
+  <li>Identify aetiological / risk factors.</li>
+  <li>Provide data for planning, implementation, and evaluation of health services.</li>
+</ol>
+<h4>3. Morris's 7 Uses</h4>
+<ul>
+  <li>Historical rise and fall of disease; Community diagnosis; Planning &amp; evaluation; Individual risks &amp; chances; Syndrome identification; Completing natural history; Searching for causes.</li>
+</ul>`,
+          tip: "Underline the three words: Distribution, Determinants, Application."
+        },
+        {
+          id: "q7", chapter: "ch2", format: "SAQ", marks: "5 Marks", priority: "High Yield",
+          ref: "K. Park — Causation Theories",
+          question: "Explain the Epidemiological Triad and the Web of Causation with suitable examples.",
+          answer: `<h4>1. Epidemiological Triad</h4>
+<ul>
+  <li><strong>Agent:</strong> Biological, chemical, physical, nutritional, mechanical.</li>
+  <li><strong>Host:</strong> Age, sex, genetics, immunity, nutrition, lifestyle.</li>
+  <li><strong>Environment:</strong> Physical, biological (vectors), psychosocial.</li>
+</ul>
+<h4>2. Web of Causation (MacMahon &amp; Pugh)</h4>
+<ul>
+  <li>Explains chronic/NCDs (e.g., <strong>Coronary Heart Disease</strong>, Hypertension).</li>
+  <li>Disease arises from a complex interlocking web of genetic, behavioural, and environmental factors.</li>
+  <li>Breaking even the <em>weakest link</em> in the web can prevent or reduce disease.</li>
+</ul>
+<figure class="kpark-diagram">
+  <svg viewBox="0 0 420 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Epidemiological Triad">
+    <polygon points="210,32 76,158 344,158" fill="#0f766e" fill-opacity="0.08" stroke="#0f766e" stroke-width="2"/>
+    <text x="210" y="114" text-anchor="middle" font-size="10.5" font-weight="700" fill="currentColor">DISEASE</text>
+    <text x="210" y="128" text-anchor="middle" font-size="8.5" fill="var(--text-muted)">Interaction / Balance</text>
+    <rect x="160" y="12" width="100" height="30" rx="15" fill="var(--bg-paper)" stroke="#0f766e" stroke-width="1.5"/>
+    <text x="210" y="31" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">AGENT</text>
+    <rect x="24" y="144" width="104" height="30" rx="15" fill="var(--bg-paper)" stroke="#0f766e" stroke-width="1.5"/>
+    <text x="76" y="163" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">HOST</text>
+    <rect x="288" y="144" width="112" height="30" rx="15" fill="var(--bg-paper)" stroke="#0f766e" stroke-width="1.5"/>
+    <text x="344" y="163" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">ENVIRONMENT</text>
+  </svg>
+  <figcaption>Fig 4. The Epidemiological Triad (Agent–Host–Environment)</figcaption>
+</figure>`,
+          tip: "Draw the Agent–Host–Environment triangle beside a simple CHD web diagram."
+        },
+        {
+          id: "q8", chapter: "ch2", format: "SAQ", marks: "5 Marks", priority: "Must Know",
+          ref: "K. Park — Measures of Disease Frequency",
+          question: "Differentiate between Incidence and Prevalence. State the relationship between them.",
+          answer: `<table>
+  <tr><th>Feature</th><th>Incidence</th><th>Prevalence</th></tr>
+  <tr><td><strong>Measures</strong></td><td>Only new cases in a defined period</td><td>New + old cases at a point/period</td></tr>
+  <tr><td><strong>Type</strong></td><td>Rate (time dimension)</td><td>Proportion</td></tr>
+  <tr><td><strong>Denominator</strong></td><td>Population at risk</td><td>Total population</td></tr>
+  <tr><td><strong>Affected by duration?</strong></td><td>No</td><td>Yes</td></tr>
+  <tr><td><strong>Main use</strong></td><td>Studying aetiology</td><td>Planning health services/beds</td></tr>
+</table>
+<h4>Relationship (Steady State)</h4>
+<p><strong>Prevalence (P) = Incidence (I) &times; Mean Duration (D)</strong></p>
+<p>Example: Life-prolonging treatment without cure (e.g., ART in HIV) raises duration and therefore increases prevalence.</p>`,
+          tip: "Always write the steady-state condition next to P = I × D."
+        },
+        {
+          id: "q9", chapter: "ch2", format: "LAQ", marks: "10 Marks", priority: "Must Know",
+          ref: "K. Park — Analytical Epidemiology",
+          question: "Compare Case-Control Study and Cohort Study. Enumerate the steps and biases in a Case-Control study.",
+          answer: `<h4>1. Comparison</h4>
+<table>
+  <tr><th>Feature</th><th>Case-Control</th><th>Cohort</th></tr>
+  <tr><td><strong>Direction</strong></td><td>Effect &rarr; Cause</td><td>Cause &rarr; Effect</td></tr>
+  <tr><td><strong>Groups</strong></td><td>Cases &amp; Controls</td><td>Exposed &amp; Non-exposed</td></tr>
+  <tr><td><strong>Risk measure</strong></td><td><strong>Odds Ratio (OR = ad/bc)</strong></td><td><strong>RR &amp; AR</strong></td></tr>
+  <tr><td><strong>Rare disease</strong></td><td>Ideal</td><td>Unsuitable</td></tr>
+  <tr><td><strong>Cost / time</strong></td><td>Quick, low cost</td><td>Expensive, long</td></tr>
+</table>
+<h4>2. Steps in Case-Control Study</h4>
+<ol>
+  <li>Selection of cases and controls.</li>
+  <li>Matching for confounders (age, sex).</li>
+  <li>Measurement of exposure.</li>
+  <li>Analysis (2&times;2 table &amp; Odds Ratio).</li>
+</ol>
+<h4>3. Biases</h4>
+<ul>
+  <li>Selection (Berksonian) bias, Recall bias, Confounding bias, Interviewer bias.</li>
+</ul>
+<figure class="kpark-diagram">
+  <svg viewBox="0 0 540 130" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Case-Control Study Design Flowchart">
+    <g font-size="9.5" text-anchor="middle">
+      <rect x="12" y="18" width="104" height="36" rx="6" fill="#be123c" fill-opacity="0.14" stroke="#be123c" stroke-width="1.4"/>
+      <text x="64" y="34" font-weight="700" fill="currentColor">CASES</text>
+      <text x="64" y="47" font-size="8" fill="var(--text-muted)">(With disease)</text>
+
+      <rect x="12" y="74" width="104" height="36" rx="6" fill="#0f766e" fill-opacity="0.14" stroke="#0f766e" stroke-width="1.4"/>
+      <text x="64" y="90" font-weight="700" fill="currentColor">CONTROLS</text>
+      <text x="64" y="103" font-size="8" fill="var(--text-muted)">(No disease)</text>
+
+      <path d="M116,36 L154,36 M116,92 L154,92" stroke="currentColor" stroke-width="1.3"/>
+      <rect x="156" y="36" width="120" height="56" rx="6" fill="var(--bg-paper)" stroke="var(--border-hair)" stroke-width="1.3"/>
+      <text x="216" y="59" font-weight="700" fill="currentColor">Look Backward</text>
+      <text x="216" y="74" font-size="8.2" fill="var(--text-muted)">Past Exposure (a, b, c, d)</text>
+
+      <line x1="276" y1="64" x2="310" y2="64" stroke="currentColor" stroke-width="1.4"/>
+      <polygon points="310,60 318,64 310,68" fill="currentColor"/>
+
+      <rect x="320" y="36" width="96" height="56" rx="6" fill="var(--bg-paper)" stroke="var(--border-hair)" stroke-width="1.3"/>
+      <text x="368" y="59" font-weight="700" fill="currentColor">2&times;2 Table</text>
+      <text x="368" y="74" font-size="8.2" fill="var(--text-muted)">Compare rates</text>
+
+      <line x1="416" y1="64" x2="440" y2="64" stroke="currentColor" stroke-width="1.4"/>
+      <polygon points="440,60 448,64 440,68" fill="currentColor"/>
+
+      <rect x="450" y="36" width="78" height="56" rx="6" fill="#0f766e" fill-opacity="0.16" stroke="#0f766e" stroke-width="1.5"/>
+      <text x="489" y="59" font-weight="700" fill="currentColor">Odds Ratio</text>
+      <text x="489" y="75" font-weight="700" fill="#0f766e">ad / bc</text>
+    </g>
+    <text x="270" y="122" text-anchor="middle" font-size="8.5" font-weight="600" fill="var(--text-muted)">Direction: EFFECT &larr;&mdash; CAUSE (Retrospective)</text>
+  </svg>
+  <figcaption>Fig 5. Case-Control Study Design &amp; Odds Ratio Flowchart</figcaption>
+</figure>`,
+          tip: "Include a neat 2×2 table labelled a, b, c, d and write OR = ad / bc."
+        },
+        {
+          id: "q10", chapter: "ch2", format: "SAQ", marks: "5 Marks", priority: "High Yield",
+          ref: "K. Park — Experimental Epidemiology",
+          question: "Write a short note on Randomized Controlled Trials (RCTs) and explain Randomization and Blinding.",
+          answer: `<h4>1. Definition</h4>
+<p>An epidemiological experiment evaluating a new preventive/therapeutic procedure by randomly assigning participants into study and control groups.</p>
+<h4>2. Steps</h4>
+<ol>
+  <li>Protocol &rarr; Reference &amp; experimental populations &rarr; Randomization &rarr; Manipulation/intervention &rarr; Follow-up &rarr; Outcome assessment.</li>
+</ol>
+<h4>3. Randomization vs Blinding</h4>
+<ul>
+  <li><strong>Randomization:</strong> Allocates by chance; balances known &amp; unknown confounders; eliminates selection bias.</li>
+  <li><strong>Single-blind:</strong> Participant unaware.</li>
+  <li><strong>Double-blind:</strong> Participant &amp; investigator unaware (gold standard).</li>
+  <li><strong>Triple-blind:</strong> Participant, investigator, &amp; analyst unaware.</li>
+</ul>`,
+          tip: "Clearly contrast what Randomization eliminates vs what Blinding eliminates."
+        },
+        {
+          id: "q11", chapter: "ch3", format: "SAQ", marks: "5 Marks", priority: "Must Know",
+          ref: "K. Park — Screening for Disease",
+          question: "Define Screening. What are the uses and types of screening?",
+          answer: `<h4>1. Definition</h4>
+<p>Search for unrecognized disease or defect using rapidly applied tests in <strong>apparently healthy individuals</strong>.</p>
+<h4>2. Uses</h4>
+<ul>
+  <li><strong>Case detection (Prescriptive):</strong> For the individual's benefit (e.g., Pap smear).</li>
+  <li><strong>Control of disease (Prospective):</strong> To protect others (e.g., screening immigrants).</li>
+  <li><strong>Research</strong> and <strong>Educational opportunities</strong>.</li>
+</ul>
+<h4>3. Types</h4>
+<ul>
+  <li>Mass screening, High-risk/Selective screening, Multiphasic screening.</li>
+</ul>`,
+          tip: "Add a 1-line distinction: Screening detects likely cases in healthy people; Diagnosis confirms disease for treatment."
+        },
+        {
+          id: "q12", chapter: "ch3", format: "SAQ", marks: "5 Marks", priority: "High Yield",
+          ref: "K. Park — Screening Criteria",
+          question: "Enumerate the criteria for a disease and a screening test to be suitable for a screening programme.",
+          answer: `<h4>1. Disease Criteria</h4>
+<ul>
+  <li>Important public health problem.</li>
+  <li>Recognizable latent/early asymptomatic stage.</li>
+  <li>Natural history adequately understood.</li>
+  <li>Effective, acceptable treatment available.</li>
+  <li>Agreed policy on whom to treat.</li>
+</ul>
+<h4>2. Test Criteria</h4>
+<ul>
+  <li><strong>Acceptability:</strong> Safe, painless, culturally acceptable.</li>
+  <li><strong>Repeatability (Reliability):</strong> Consistent results on repeat testing.</li>
+  <li><strong>Validity (Accuracy):</strong> High sensitivity and specificity.</li>
+  <li><strong>Cost &amp; Yield:</strong> Economical, rapid, simple, reasonable yield.</li>
+</ul>`,
+          tip: "Organize under two crisp headings: Disease Criteria and Test Criteria."
+        },
+        {
+          id: "q13", chapter: "ch3", format: "SAQ", marks: "5 Marks", priority: "Must Know",
+          ref: "K. Park — Evaluation of Screening Test",
+          question: "Define Sensitivity, Specificity, Positive Predictive Value (PPV), and Negative Predictive Value (NPV) using a 2×2 table.",
+          answer: `<table>
+  <tr><th>Test Result</th><th>Disease (+)</th><th>Disease (&minus;)</th></tr>
+  <tr><td><strong>Positive (+)</strong></td><td><strong>a</strong> (TP)</td><td><strong>b</strong> (FP)</td></tr>
+  <tr><td><strong>Negative (&minus;)</strong></td><td><strong>c</strong> (FN)</td><td><strong>d</strong> (TN)</td></tr>
+</table>
+<ul>
+  <li><strong>Sensitivity:</strong> <code>a / (a + c) &times; 100</code> (True Positive Rate).</li>
+  <li><strong>Specificity:</strong> <code>d / (b + d) &times; 100</code> (True Negative Rate).</li>
+  <li><strong>PPV:</strong> <code>a / (a + b) &times; 100</code> (probability positive test has disease).</li>
+  <li><strong>NPV:</strong> <code>d / (c + d) &times; 100</code> (probability negative test is disease-free).</li>
+</ul>
+<p><strong>Note:</strong> Predictive values depend on community <strong>prevalence</strong>.</p>`,
+          tip: "Write clearly: Sensitivity & Specificity are intrinsic to the test; PPV & NPV depend on prevalence."
+        },
+        {
+          id: "q14", chapter: "ch4", format: "SAQ", marks: "5 Marks", priority: "High Yield",
+          ref: "K. Park — Nutrition & Health",
+          question: "Define Balanced Diet. Write a short note on Reference Protein (Egg).",
+          answer: `<h4>1. Balanced Diet</h4>
+<p>A diet containing a variety of foods in quantities and proportions that meet energy, amino acid, vitamin, mineral, fat, carbohydrate, and other nutrient needs, plus a small reserve for short periods of leanness.</p>
+<ul>
+  <li>Approx. energy share: Carbohydrates 50–60%, Fats 20–30%, Proteins 10–15%.</li>
+</ul>
+<h4>2. Egg as Reference Protein</h4>
+<ul>
+  <li>Highest NPU (~96) among natural foods; contains all essential amino acids in optimal ratios.</li>
+  <li>Rich in vitamins A, D, E, K, B12, iron, and phosphorus.</li>
+  <li><strong>Lacks:</strong> Virtually no <strong>Vitamin C</strong> and no carbohydrate/fibre.</li>
+</ul>`,
+          tip: "Always state that egg lacks Vitamin C and carbohydrate."
+        },
+        {
+          id: "q15", chapter: "ch4", format: "LAQ", marks: "10 Marks", priority: "Must Know",
+          ref: "K. Park — Protein-Energy Malnutrition",
+          question: "Differentiate between Kwashiorkor and Marasmus. Outline the community prevention and control of PEM.",
+          answer: `<table>
+  <tr><th>Feature</th><th>Kwashiorkor</th><th>Marasmus</th></tr>
+  <tr><td><strong>Deficiency</strong></td><td>Mainly protein</td><td>Total calories &amp; protein</td></tr>
+  <tr><td><strong>Age</strong></td><td>1–3 years</td><td>&lt;1 year</td></tr>
+  <tr><td><strong>Oedema</strong></td><td><strong>Present</strong></td><td>Absent</td></tr>
+  <tr><td><strong>Wasting</strong></td><td>Moderate</td><td><strong>Severe</strong> (baggy pants)</td></tr>
+  <tr><td><strong>Face / Mood</strong></td><td>Moon face, apathetic</td><td>Old-man face, alert</td></tr>
+  <tr><td><strong>Hair / Skin</strong></td><td>Flag sign, flaky paint</td><td>Usually normal/thin</td></tr>
+</table>
+<h4>Prevention &amp; Control</h4>
+<ul>
+  <li>Exclusive breastfeeding (6 mo), complementary feeding, growth monitoring, immunization, Vitamin A, ICDS, Nutritional Rehabilitation Centres (NRCs).</li>
+</ul>`,
+          tip: "Put Oedema (Present vs Absent) near the top of your comparison table."
+        },
+        {
+          id: "q16", chapter: "ch4", format: "SAQ", marks: "5 Marks", priority: "Must Know",
+          ref: "K. Park — Vitamin A Deficiency",
+          question: "List the ocular manifestations of Vitamin A deficiency (WHO Xerophthalmia classification) and the prophylaxis schedule.",
+          answer: `<h4>1. WHO Xerophthalmia Codes</h4>
+<ul>
+  <li><strong>XN:</strong> Night blindness</li>
+  <li><strong>X1A:</strong> Conjunctival xerosis</li>
+  <li><strong>X1B:</strong> Bitot's spots</li>
+  <li><strong>X2:</strong> Corneal xerosis</li>
+  <li><strong>X3A / X3B:</strong> Corneal ulceration / keratomalacia (&lt;1/3 or &ge;1/3)</li>
+  <li><strong>XS:</strong> Corneal scar &nbsp;|&nbsp; <strong>XF:</strong> Xerophthalmic fundus</li>
+</ul>
+<h4>2. Prophylaxis Schedule (India)</h4>
+<ul>
+  <li>9 months (with MR): 1,00,000 IU orally.</li>
+  <li>16–18 months (with DPT booster): 2,00,000 IU orally.</li>
+  <li>Every 6 months up to 5 years: 2,00,000 IU (total 9 mega-doses).</li>
+</ul>`,
+          tip: "Listing the exact WHO codes (XN through XF) scores quick marks."
+        },
+        {
+          id: "q17", chapter: "ch5", format: "SAQ", marks: "5 Marks", priority: "Must Know",
+          ref: "K. Park — Safe Water & Sanitation",
+          question: "Explain Chlorination of water and the concept of Breakpoint Chlorination. What is the recommended free residual chlorine?",
+          answer: `<h4>1. Action</h4>
+<p>Forms <strong>hypochlorous acid (HOCl)</strong> and OCl<sup>&minus;</sup> in water; HOCl is the main disinfecting agent (optimal at pH ~7).</p>
+<h4>2. Phases of Breakpoint Chlorination</h4>
+<ol>
+  <li>Initial demand (reducing substances destroy chlorine).</li>
+  <li>Formation of chloramines (combined chlorine).</li>
+  <li>Destruction of chloramines (dip to minimum = <strong>breakpoint</strong>).</li>
+  <li>Appearance of free residual chlorine beyond breakpoint.</li>
+</ol>
+<h4>3. Recommended Free Residual Chlorine</h4>
+<ul>
+  <li>Drinking water: <strong>0.5 mg/L</strong> (1 hr contact).</li>
+  <li>Swimming pools: 1.0 mg/L.</li>
+  <li>Test: Orthotolidine (OT) / OTA test.</li>
+</ul>
+<figure class="kpark-diagram">
+  <svg viewBox="0 0 500 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Breakpoint Chlorination Curve">
+    <!-- Axes -->
+    <line x1="56" y1="168" x2="472" y2="168" stroke="currentColor" stroke-width="1.5"/>
+    <line x1="56" y1="168" x2="56" y2="20" stroke="currentColor" stroke-width="1.5"/>
+    <!-- Curve -->
+    <polyline points="56,168 118,168 214,82 294,132 456,28" fill="none" stroke="#0f766e" stroke-width="2.6" stroke-linejoin="round"/>
+    <!-- Breakpoint marker -->
+    <circle cx="294" cy="132" r="4.5" fill="#e11d48"/>
+    <line x1="294" y1="132" x2="294" y2="168" stroke="#e11d48" stroke-width="1.3" stroke-dasharray="4 3"/>
+    <text x="294" y="152" text-anchor="middle" font-size="8.5" font-weight="700" fill="#e11d48">Breakpoint</text>
+    <!-- Stage labels -->
+    <g font-size="8.5" text-anchor="middle" fill="var(--text-muted)">
+      <text x="88" y="158">1. Demand</text>
+      <text x="172" y="72" font-weight="600" fill="currentColor">2. Chloramines</text>
+      <text x="266" y="96">3. Destruction</text>
+      <text x="392" y="48" font-weight="700" fill="#0f766e">4. Free Residual Cl₂</text>
+    </g>
+    <text x="264" y="192" text-anchor="middle" font-size="9.5" font-weight="600" fill="currentColor">Chlorine Added (mg/L) &rarr;</text>
+    <text x="18" y="94" text-anchor="middle" font-size="9.5" font-weight="600" fill="currentColor" transform="rotate(-90 18 94)">Residual Cl₂ &rarr;</text>
+  </svg>
+  <figcaption>Fig 6. Breakpoint Chlorination Curve (K. Park)</figcaption>
+</figure>`,
+          tip: "Draw the 4-stage Breakpoint Chlorination curve."
+        },
+        {
+          id: "q18", chapter: "ch5", format: "SAQ", marks: "5 Marks", priority: "Short Note",
+          ref: "K. Park — Food Hygiene",
+          question: "Define Pasteurization of milk. Describe the three methods and the tests for adequacy of pasteurization.",
+          answer: `<h4>Methods</h4>
+<table>
+  <tr><th>Method</th><th>Temp</th><th>Time</th></tr>
+  <tr><td><strong>Holder (Vat)</strong></td><td>63–66&deg;C</td><td>30 min</td></tr>
+  <tr><td><strong>HTST</strong></td><td>72&deg;C</td><td>&ge;15 sec</td></tr>
+  <tr><td><strong>UHT</strong></td><td>125–150&deg;C</td><td>1–2 sec</td></tr>
+</table>
+<h4>Tests for Adequacy</h4>
+<ul>
+  <li><strong>Phosphatase test</strong> (most widely used; negative = adequate).</li>
+  <li>Standard plate count (&le;30,000/ml) and Coliform count (0 in 1 ml).</li>
+</ul>`,
+          tip: "Mention why the Phosphatase test works (inactivated slightly above tubercle bacillus kill temp)."
+        },
+        {
+          id: "q19", chapter: "ch5", format: "LAQ", marks: "10 Marks", priority: "Must Know",
+          ref: "K. Park — Biomedical Waste Management",
+          question: "Describe the colour-coded segregation categories under Biomedical Waste (BMW) Management Rules, 2016.",
+          answer: `<table>
+  <tr><th>Colour</th><th>Waste Type</th><th>Treatment</th></tr>
+  <tr><td><strong>Yellow</strong></td><td>Anatomical, soiled cotton, expired drugs, micro waste</td><td>Incineration / Plasma pyrolysis / Deep burial</td></tr>
+  <tr><td><strong>Red</strong></td><td>Contaminated recyclable plastics (IV sets, gloves, catheters)</td><td>Autoclave/microwave &rarr; shred &rarr; recycle</td></tr>
+  <tr><td><strong>White</strong></td><td>Metal sharps (needles, blades, scalpels)</td><td>Autoclave/dry heat &rarr; shred/encapsulation</td></tr>
+  <tr><td><strong>Blue</strong></td><td>Glassware (vials, ampoules) &amp; metallic implants</td><td>Disinfection/autoclave &rarr; recycle</td></tr>
+</table>
+<p><strong>Golden Rule:</strong> Segregate at the point of generation to prevent HIV/HBV/HCV needle-stick injuries and pollution.</p>`,
+          tip: "Clearly distinguish White (metal sharps) vs Blue (glassware)."
+        },
+        {
+          id: "q20", chapter: "ch6", format: "SAQ", marks: "5 Marks", priority: "Short Note",
+          ref: "K. Park — Medicine & Social Sciences",
+          question: "Classify types of Family and explain the phases of the Family Life Cycle.",
+          answer: `<h4>1. Types</h4>
+<ul>
+  <li>Nuclear (elementary), Joint (extended), Three-generation, Broken/Problem family.</li>
+</ul>
+<h4>2. Six Phases of Family Life Cycle</h4>
+<ol>
+  <li><strong>Formation:</strong> Marriage to first child.</li>
+  <li><strong>Extension:</strong> First child to last child.</li>
+  <li><strong>Complete extension:</strong> Last child to first child leaving home.</li>
+  <li><strong>Contraction:</strong> First leaving to last leaving home.</li>
+  <li><strong>Complete contraction:</strong> Last leaving to death of first spouse.</li>
+  <li><strong>Dissolution:</strong> Death of first spouse to surviving spouse.</li>
+</ol>
+<figure class="kpark-diagram">
+  <svg viewBox="0 0 560 95" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Family Life Cycle Flowchart">
+    <g font-size="8.5" font-weight="700" text-anchor="middle">
+      <rect x="8" y="26" width="80" height="42" rx="6" fill="#0f766e" fill-opacity="0.14" stroke="#0f766e" stroke-width="1.2"/>
+      <text x="48" y="44" fill="currentColor">1. Formation</text>
+      <text x="48" y="57" font-weight="400" font-size="7.2" fill="var(--text-muted)">Marriage&rarr;1st</text>
+
+      <rect x="101" y="26" width="80" height="42" rx="6" fill="#0f766e" fill-opacity="0.14" stroke="#0f766e" stroke-width="1.2"/>
+      <text x="141" y="44" fill="currentColor">2. Extension</text>
+      <text x="141" y="57" font-weight="400" font-size="7.2" fill="var(--text-muted)">1st&rarr;last child</text>
+
+      <rect x="194" y="26" width="82" height="42" rx="6" fill="#0f766e" fill-opacity="0.14" stroke="#0f766e" stroke-width="1.2"/>
+      <text x="235" y="44" fill="currentColor">3. Complete</text>
+      <text x="235" y="57" font-weight="400" font-size="7.2" fill="var(--text-muted)">Extension</text>
+
+      <rect x="289" y="26" width="80" height="42" rx="6" fill="#d97706" fill-opacity="0.14" stroke="#d97706" stroke-width="1.2"/>
+      <text x="329" y="44" fill="currentColor">4. Contraction</text>
+      <text x="329" y="57" font-weight="400" font-size="7.2" fill="var(--text-muted)">1st leaves</text>
+
+      <rect x="382" y="26" width="80" height="42" rx="6" fill="#d97706" fill-opacity="0.14" stroke="#d97706" stroke-width="1.2"/>
+      <text x="422" y="44" fill="currentColor">5. Complete</text>
+      <text x="422" y="57" font-weight="400" font-size="7.2" fill="var(--text-muted)">Contraction</text>
+
+      <rect x="475" y="26" width="77" height="42" rx="6" fill="#be123c" fill-opacity="0.14" stroke="#be123c" stroke-width="1.2"/>
+      <text x="513" y="44" fill="currentColor">6. Dissolution</text>
+      <text x="513" y="57" font-weight="400" font-size="7.2" fill="var(--text-muted)">End of spouse</text>
+    </g>
+    <g stroke="currentColor" stroke-width="1.2" opacity="0.55">
+      <line x1="88" y1="47" x2="101" y2="47"/>
+      <line x1="181" y1="47" x2="194" y2="47"/>
+      <line x1="276" y1="47" x2="289" y2="47"/>
+      <line x1="369" y1="47" x2="382" y2="47"/>
+      <line x1="462" y1="47" x2="475" y2="47"/>
+    </g>
+  </svg>
+  <figcaption>Fig 7. Six Phases of the Family Life Cycle (WHO / K. Park)</figcaption>
+</figure>`,
+          tip: "Sketch the 6 stages as a horizontal timeline."
+        },
+        {
+          id: "q21", chapter: "ch6", format: "Viva", marks: "3 Marks", priority: "High Yield",
+          ref: "K. Park — Sociology & Communication",
+          question: "What are the key elements of an effective Doctor–Patient Relationship?",
+          answer: `<ul>
+  <li><strong>Clear, empathetic communication</strong> and jargon-free explanation.</li>
+  <li><strong>Trust &amp; confidentiality</strong> with active listening.</li>
+  <li><strong>Szasz &amp; Hollender models:</strong>
+    <ul>
+      <li><em>Activity–Passivity:</em> Coma / trauma.</li>
+      <li><em>Guidance–Cooperation:</em> Acute infections.</li>
+      <li><em>Mutual Participation:</em> Chronic diseases (DM, HTN).</li>
+    </ul>
+  </li>
+</ul>`,
+          tip: "Naming the 3 Szasz & Hollender models stands out in viva and short notes."
+        },
+        {
+          id: "q22", chapter: "ch6", format: "SAQ", marks: "5 Marks", priority: "High Yield",
+          ref: "K. Park — Socioeconomic Scales",
+          question: "Explain the Modified Kuppuswamy Socioeconomic Status Scale and list its components.",
+          answer: `<p>Used for <strong>urban and peri-urban families</strong> in India (total score 3–29).</p>
+<h4>Components</h4>
+<ul>
+  <li>Education of Head of Family (1–7)</li>
+  <li>Occupation of Head of Family (1–10)</li>
+  <li>Monthly Family Income (1–12; updated periodically via CPI)</li>
+</ul>
+<h4>Classes</h4>
+<ul>
+  <li>I Upper (26–29) &middot; II Upper Middle (16–25) &middot; III Lower Middle (11–15) &middot; IV Upper Lower (5–10) &middot; V Lower (&lt;5)</li>
+</ul>`,
+          tip: "Always note that monthly family income brackets are updated using the CPI."
+        }
+      ];
+
+      /* -------------------- State & Storage -------------------- */
+      const DATA_KEY = "parkprep_mbbs_questions_v1";
+      const REV_KEY = "parkprep_mbbs_revised_v1";
+      const THEME_KEY = "parkprep_mbbs_theme_v1";
+
+      let questions = [];
+      let revisedMap = {};
+      let currentIdx = 0;
+      let searchTerm = "";
+      let priorityFilter = "ALL";
+      let formatFilter = "ALL";
+      let hideAnswer = false;
+      let confirmFn = null;
+
+      function loadState() {
+        try {
+          const rq = localStorage.getItem(DATA_KEY);
+          if (rq) {
+            const p = JSON.parse(rq);
+            questions = Array.isArray(p) && p.length ? p : structuredClone(DEFAULT_QUESTIONS);
+          } else questions = structuredClone(DEFAULT_QUESTIONS);
+        } catch (e) { questions = structuredClone(DEFAULT_QUESTIONS); }
+
+        try {
+          const rr = localStorage.getItem(REV_KEY);
+          revisedMap = rr ? JSON.parse(rr) : {};
+        } catch (e) { revisedMap = {}; }
+
+        try {
+          if (localStorage.getItem(THEME_KEY) === "dark") document.documentElement.classList.add("dark");
+        } catch (e) {}
+      }
+
+      function saveQuestions() {
+        try { localStorage.setItem(DATA_KEY, JSON.stringify(questions)); } catch (e) {}
+      }
+      function saveRevised() {
+        try { localStorage.setItem(REV_KEY, JSON.stringify(revisedMap)); } catch (e) {}
+      }
+
+      function toast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.style.opacity = "1";
+        setTimeout(() => { el.style.opacity = "0"; }, 1800);
+      }
+
+      function getFiltered() {
+        const term = searchTerm.trim().toLowerCase();
+        return questions.filter((q) => {
+          if (priorityFilter !== "ALL" && q.priority !== priorityFilter) return false;
+          if (formatFilter !== "ALL" && q.format !== formatFilter) return false;
+          if (term) {
+            const hay = `${q.question} ${q.answer} ${q.ref} ${q.tip}`.toLowerCase();
+            if (!hay.includes(term)) return false;
+          }
+          return true;
+        });
+      }
+
+      function updateProgressText() {
+        const total = questions.length;
+        const done = questions.filter((q) => revisedMap[q.id]).length;
+        const txt = `${done} / ${total} revised`;
+        document.getElementById("progressSummary").textContent = txt;
+        document.getElementById("tocProgress").textContent = txt;
+      }
+
+      function renderPage() {
+        const list = getFiltered();
+        const spread = document.getElementById("bookSpread");
+        const empty = document.getElementById("emptyState");
+
+        updateProgressText();
+
+        if (!list.length) {
+          spread.classList.add("hidden");
+          empty.classList.remove("hidden");
+          document.getElementById("pageNum").textContent = "0";
+          document.getElementById("pageTotal").textContent = "0";
+          document.getElementById("prevBtn").disabled = true;
+          document.getElementById("nextBtn").disabled = true;
+          return;
+        }
+
+        empty.classList.add("hidden");
+        spread.classList.remove("hidden");
+
+        if (currentIdx >= list.length) currentIdx = list.length - 1;
+        if (currentIdx < 0) currentIdx = 0;
+
+        const q = list[currentIdx];
+        const ch = CHAPTERS.find((c) => c.id === q.chapter);
+
+        document.getElementById("runningChapter").textContent = ch ? ch.title : "Chapter";
+        document.getElementById("runningMeta").textContent = `${q.format} • ${q.marks || "5 Marks"}`;
+        document.getElementById("pagePriority").textContent = q.priority;
+        document.getElementById("pageFormat").textContent = q.format;
+        document.getElementById("pageQuestion").textContent = q.question;
+        document.getElementById("pageRef").textContent = q.ref || "K. Park Reference";
+        document.getElementById("revisedCheck").checked = Boolean(revisedMap[q.id]);
+
+        const ansWrap = document.getElementById("answerWrap");
+        const revealWrap = document.getElementById("revealWrap");
+        const tipWrap = document.getElementById("tipWrap");
+
+        ansWrap.innerHTML = q.answer.replace(/<table/g, '<div class="table-wrap"><table').replace(/<\/table>/g, '</table></div>');
+        spread.scrollTop = 0;
+        if (q.tip) {
+          document.getElementById("tipText").textContent = q.tip;
+        }
+
+        if (hideAnswer) {
+          ansWrap.classList.add("hidden");
+          tipWrap.classList.add("hidden");
+          revealWrap.classList.remove("hidden");
+        } else {
+          revealWrap.classList.add("hidden");
+          ansWrap.classList.remove("hidden");
+          tipWrap.classList.toggle("hidden", !q.tip);
+        }
+
+        spread.classList.remove("page-fade");
+        void spread.offsetWidth;
+        spread.classList.add("page-fade");
+
+        document.getElementById("pageNum").textContent = String(currentIdx + 1);
+        document.getElementById("pageTotal").textContent = String(list.length);
+        document.getElementById("prevBtn").disabled = currentIdx === 0;
+        document.getElementById("nextBtn").disabled = currentIdx === list.length - 1;
+
+        renderToc(list);
+      }
+
+      function renderToc(filteredList) {
+        const list = filteredList || getFiltered();
+        const tocList = document.getElementById("tocList");
+        tocList.innerHTML = "";
+
+        CHAPTERS.forEach((ch) => {
+          const items = list.map((q, idx) => ({ q, idx })).filter((o) => o.q.chapter === ch.id);
+          if (!items.length) return;
+
+          const group = document.createElement("div");
+          const h = document.createElement("div");
+          h.className = "text-[10px] font-bold uppercase tracking-wider px-2 mb-1";
+          h.style.color = "var(--text-muted)";
+          h.textContent = ch.title;
+          group.appendChild(h);
+
+          items.forEach(({ q, idx }) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            const active = idx === currentIdx;
+            btn.className = "w-full text-left px-2.5 py-2 rounded-lg text-xs flex items-start justify-between gap-2 transition-colors";
+            if (active) {
+              btn.style.background = "var(--bg-subtle)";
+              btn.style.color = "var(--accent)";
+              btn.style.fontWeight = "600";
+            } else {
+              btn.style.color = "var(--text-ink)";
+            }
+            const revDot = revisedMap[q.id] ? "✓" : `${idx + 1}`;
+            btn.innerHTML = `<span class="line-clamp-2 leading-snug">${q.question.replace(/</g, "&lt;")}</span><span class="shrink-0 text-[10px] opacity-65">${revDot}</span>`;
+            btn.addEventListener("click", () => {
+              currentIdx = idx;
+              closeToc();
+              renderPage();
+            });
+            group.appendChild(btn);
+          });
+
+          tocList.appendChild(group);
+        });
+      }
+
+      /* -------------------- Drawer / Modals -------------------- */
+      const tocDrawer = document.getElementById("tocDrawer");
+      const tocBackdrop = document.getElementById("tocBackdrop");
+      function openToc() {
+        renderToc();
+        tocDrawer.classList.remove("-translate-x-full");
+        tocBackdrop.classList.remove("hidden");
+      }
+      function closeToc() {
+        tocDrawer.classList.add("-translate-x-full");
+        tocBackdrop.classList.add("hidden");
+      }
+
+      const editChapter = document.getElementById("editChapter");
+      CHAPTERS.forEach((ch) => {
+        const opt = document.createElement("option");
+        opt.value = ch.id;
+        opt.textContent = ch.title;
+        editChapter.appendChild(opt);
+      });
+
+      const editorModal = document.getElementById("editorModal");
+      function openEditor(id) {
+        const isNew = !id;
+        document.getElementById("editorTitle").textContent = isNew ? "Add New Page" : "Edit Page";
+        document.getElementById("deleteBtn").classList.toggle("hidden", isNew);
+
+        if (isNew) {
+          document.getElementById("editId").value = "";
+          document.getElementById("editQuestion").value = "";
+          document.getElementById("editChapter").value = "ch1";
+          document.getElementById("editFormat").value = "SAQ";
+          document.getElementById("editPriority").value = "Must Know";
+          document.getElementById("editRef").value = "K. Park — Custom Note";
+          document.getElementById("editMarks").value = "5 Marks";
+          document.getElementById("editAnswer").value = "<h4>1. Definition</h4>\n<p>Write answer here...</p>\n<h4>2. Key Points</h4>\n<ul>\n  <li>Point 1</li>\n</ul>";
+          document.getElementById("editTip").value = "";
+        } else {
+          const q = questions.find((item) => item.id === id);
+          if (!q) return;
+          document.getElementById("editId").value = q.id;
+          document.getElementById("editQuestion").value = q.question;
+          document.getElementById("editChapter").value = q.chapter;
+          document.getElementById("editFormat").value = q.format;
+          document.getElementById("editPriority").value = q.priority;
+          document.getElementById("editRef").value = q.ref || "";
+          document.getElementById("editMarks").value = q.marks || "5 Marks";
+          document.getElementById("editAnswer").value = q.answer;
+          document.getElementById("editTip").value = q.tip || "";
+        }
+
+        editorModal.classList.remove("hidden");
+        editorModal.classList.add("flex");
+      }
+      function closeEditor() {
+        editorModal.classList.add("hidden");
+        editorModal.classList.remove("flex");
+      }
+
+      const confirmModal = document.getElementById("confirmModal");
+      function openConfirm(title, msg, fn) {
+        document.getElementById("confirmTitle").textContent = title;
+        document.getElementById("confirmMsg").textContent = msg;
+        confirmFn = fn;
+        confirmModal.classList.remove("hidden");
+        confirmModal.classList.add("flex");
+      }
+      function closeConfirm() {
+        confirmModal.classList.add("hidden");
+        confirmModal.classList.remove("flex");
+        confirmFn = null;
+      }
+
+      /* -------------------- Theme -------------------- */
+      function syncTheme() {
+        const dark = document.documentElement.classList.contains("dark");
+        document.getElementById("moonIcon").classList.toggle("hidden", dark);
+        document.getElementById("sunIcon").classList.toggle("hidden", !dark);
+      }
+      document.getElementById("themeBtn").addEventListener("click", () => {
+        document.documentElement.classList.toggle("dark");
+        try { localStorage.setItem(THEME_KEY, document.documentElement.classList.contains("dark") ? "dark" : "light"); } catch (e) {}
+        syncTheme();
+      });
+
+      /* -------------------- Event Bindings -------------------- */
+      document.getElementById("tocBtn").addEventListener("click", openToc);
+      document.getElementById("closeTocBtn").addEventListener("click", closeToc);
+      tocBackdrop.addEventListener("click", closeToc);
+
+      document.getElementById("prevBtn").addEventListener("click", () => {
+        if (currentIdx > 0) { currentIdx--; renderPage(); }
+      });
+      document.getElementById("nextBtn").addEventListener("click", () => {
+        const list = getFiltered();
+        if (currentIdx < list.length - 1) { currentIdx++; renderPage(); }
+      });
+
+      document.getElementById("revisedCheck").addEventListener("change", (e) => {
+        const list = getFiltered();
+        const q = list[currentIdx];
+        if (!q) return;
+        revisedMap[q.id] = e.target.checked;
+        saveRevised();
+        updateProgressText();
+        renderToc(list);
+      });
+
+      document.getElementById("editBtn").addEventListener("click", () => {
+        const list = getFiltered();
+        const q = list[currentIdx];
+        if (q) openEditor(q.id);
+      });
+      document.getElementById("addBtn").addEventListener("click", () => openEditor(null));
+      document.getElementById("closeEditorBtn").addEventListener("click", closeEditor);
+      document.getElementById("cancelEditorBtn").addEventListener("click", closeEditor);
+
+      document.getElementById("editorForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const id = document.getElementById("editId").value.trim();
+        const payload = {
+          id: id || "q_" + Date.now(),
+          question: document.getElementById("editQuestion").value.trim(),
+          chapter: document.getElementById("editChapter").value,
+          format: document.getElementById("editFormat").value,
+          priority: document.getElementById("editPriority").value,
+          ref: document.getElementById("editRef").value.trim(),
+          marks: document.getElementById("editMarks").value.trim() || "5 Marks",
+          answer: document.getElementById("editAnswer").value,
+          tip: document.getElementById("editTip").value.trim()
+        };
+        if (id) {
+          const i = questions.findIndex((x) => x.id === id);
+          if (i >= 0) questions[i] = payload;
+          toast("Saved changes");
+        } else {
+          questions.push(payload);
+          currentIdx = getFiltered().length - 1;
+          toast("Added new page");
+        }
+        saveQuestions();
+        closeEditor();
+        renderPage();
+      });
+
+      document.querySelectorAll("[data-insert]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const ta = document.getElementById("editAnswer");
+          const s = btn.getAttribute("data-insert");
+          const pos = ta.selectionStart || ta.value.length;
+          ta.value = ta.value.slice(0, pos) + s + ta.value.slice(pos);
+          ta.focus();
+        });
+      });
+
+      document.getElementById("deleteBtn").addEventListener("click", () => {
+        const id = document.getElementById("editId").value;
+        if (!id) return;
+        openConfirm("Delete this page?", "Removes the question from your local book copy.", () => {
+          questions = questions.filter((q) => q.id !== id);
+          saveQuestions();
+          closeEditor();
+          if (currentIdx > 0) currentIdx--;
+          renderPage();
+          toast("Page deleted");
+        });
+      });
+
+      document.getElementById("resetBtn").addEventListener("click", () => {
+        openConfirm("Reset Default Book?", "Restores the original 22 K. Park pages and clears custom edits.", () => {
+          questions = structuredClone(DEFAULT_QUESTIONS);
+          revisedMap = {};
+          saveQuestions();
+          saveRevised();
+          currentIdx = 0;
+          searchTerm = "";
+          priorityFilter = "ALL";
+          formatFilter = "ALL";
+          document.getElementById("searchInput").value = "";
+          document.getElementById("tocSearch").value = "";
+          document.getElementById("priorityFilter").value = "ALL";
+          document.getElementById("formatFilter").value = "ALL";
+          closeToc();
+          renderPage();
+          toast("Default book restored");
+        });
+      });
+
+      document.getElementById("confirmCancel").addEventListener("click", closeConfirm);
+      document.getElementById("confirmOk").addEventListener("click", () => {
+        if (confirmFn) confirmFn();
+        closeConfirm();
+      });
+
+      document.getElementById("quizToggleBtn").addEventListener("click", (e) => {
+        hideAnswer = !hideAnswer;
+        e.currentTarget.textContent = hideAnswer ? "Show Answer" : "Hide Answer";
+        renderPage();
+      });
+      document.getElementById("revealBtn").addEventListener("click", () => {
+        document.getElementById("revealWrap").classList.add("hidden");
+        document.getElementById("answerWrap").classList.remove("hidden");
+        if (document.getElementById("tipText").textContent) {
+          document.getElementById("tipWrap").classList.remove("hidden");
+        }
+      });
+
+      const onSearch = (val) => {
+        searchTerm = val;
+        document.getElementById("searchInput").value = val;
+        document.getElementById("tocSearch").value = val;
+        currentIdx = 0;
+        renderPage();
+      };
+      document.getElementById("searchInput").addEventListener("input", (e) => onSearch(e.target.value));
+      document.getElementById("tocSearch").addEventListener("input", (e) => onSearch(e.target.value));
+      document.getElementById("priorityFilter").addEventListener("change", (e) => { priorityFilter = e.target.value; currentIdx = 0; renderPage(); });
+      document.getElementById("formatFilter").addEventListener("change", (e) => { formatFilter = e.target.value; currentIdx = 0; renderPage(); });
+      document.getElementById("clearFiltersBtn").addEventListener("click", () => {
+        priorityFilter = "ALL"; formatFilter = "ALL"; onSearch("");
+        document.getElementById("priorityFilter").value = "ALL";
+        document.getElementById("formatFilter").value = "ALL";
+      });
+      document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+      window.addEventListener("keydown", (e) => {
+        if (!editorModal.classList.contains("hidden") || !confirmModal.classList.contains("hidden")) return;
+        const tag = (e.target && e.target.tagName) || "";
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+        if (e.key === "ArrowLeft" && currentIdx > 0) { currentIdx--; renderPage(); }
+        if (e.key === "ArrowRight") {
+          const list = getFiltered();
+          if (currentIdx < list.length - 1) { currentIdx++; renderPage(); }
+        }
+      });
+
+      loadState();
+      syncTheme();
+      renderPage();
+    })();
+  </script>
+</body>
+</html>
